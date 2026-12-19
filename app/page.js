@@ -9,6 +9,7 @@ import BudgetBar from "@/components/BudgetBar";
 export default async function Home({ searchParams }) {
   const filters = await searchParams;
   const expenses = await getExpenses();
+  const budgets = await getBudgets();
 
   if(expenses.length === 0) {
     return (
@@ -40,8 +41,20 @@ export default async function Home({ searchParams }) {
       </div>
 
       <Filters months={months} month={month} category={category} />
-
-       <section className="card">
+      
+      <section className="card">
+        <h2>{formatMonth(month)} budgets</h2>
+        {CATEGORIES.map((name) => (
+          <BudgetBar
+            key={name}
+            category={name}
+            spent={sum(monthExpeneses.filter((expense) => expense.category === name))}
+            budget={budgets[name]}
+          />
+        ))}
+      </section>
+    
+      <section className="card">
         <div className="list-header">
           <h2>{category === "all" ? "All categories" : category}</h2>
           <p className="total">{formatMoney(sum(shownExpenses))}</p>
@@ -49,7 +62,7 @@ export default async function Home({ searchParams }) {
 
         {shownExpenses.length === 0 && <p className="muted">Nothing here yet.</p>}
 
-       <ul className="expense-list">
+        <ul className="expense-list">
         {shownExpenses.map((expense) => (
           <li key={expense.id} className="expense">
             <div>
@@ -63,7 +76,7 @@ export default async function Home({ searchParams }) {
             </div>
           </li>
         ))}
-       </ul>
+        </ul>
        </section>
 
        

@@ -14,7 +14,7 @@ export default function BudgetBar({ category, spent, budget}) {
         <span className="muted">{formatMoney(spent)} of {formatMoney(budget)}</span>
       </div>
       <div className="budget-track">
-        <div className={`budget-fill ${status}`} style={{ width: `{Math.min(percent, 100)}%`}} />
+        <div className={`budget-fill ${status}`} style={{ width: `${Math.min(percent, 100)}%`}} />
       </div>
     </div>
   )
