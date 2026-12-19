@@ -1,10 +1,34 @@
 import { getExpenses } from "@/lib/expenses";
-import { formatMoney, sum } from "@/lib/helpers";
+import { formatMoney, sum, getMonths } from "@/lib/helpers";
+import Filters from "@/components/Filters";
 import Link from "next/link";
 import DeleteButton from "@/components/DeleteButton";
 
-export default async function Home() {
+export default async function Home({ searchParams }) {
+  const filters = await searchParams;
   const expenses = await getExpenses();
+
+  if(expenses.length === 0) {
+    return (
+      <main>
+        <h1>Expenses</h1>
+        <p className="muted">No expenses yet.</p>
+        <Link href="/expenses/new" className="button">+ Add expenses</Link>
+      </main>
+    )
+  }
+
+  const months = getMonths(expenses);
+  const month = filters.month ?? months[0];
+  const category = filters.category ?? "all";
+
+  const monthExpeneses = expenses.filter((expense) => 
+    expense.date.startsWith(month)
+  );
+  const shownExpenses = 
+    category === "all"
+    ? monthExpeneses
+    : monthExpeneses.filter((expense) => expense.category === category);
 
   return (
     <main>
@@ -13,13 +37,18 @@ export default async function Home() {
         <Link href="/expenses/new" className="button">+ Add expense</Link>
       </div>
 
+      <Filters months={months} month={month} category={category} />
+
        <section className="card">
         <div className="list-header">
-          <h2>All Expenses</h2>
-          <p className="total">{formatMoney(sum(expenses))}</p>
+          <h2>{category === "all" ? "All categories" : category}</h2>
+          <p className="total">{formatMoney(sum(shownExpenses))}</p>
         </div>
+
+        {shownExpenses.length === 0 && <p className="muted">Nothing here yet.</p>}
+
        <ul className="expense-list">
-        {expenses.map((expense) => (
+        {shownExpenses.map((expense) => (
           <li key={expense.id} className="expense">
             <div>
               <p className="expense-title">{expense.title}</p>
