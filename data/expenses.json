@@ -7,6 +7,13 @@
     "date": "2026-12-16"
   },
   {
+    "id": "ad596f54-c5e6-4c73-85b3-a7d3615fe41a",
+    "title": "Movies",
+    "amount": 60,
+    "category": "Fun",
+    "date": "2026-10-29"
+  },
+  {
     "id": "12",
     "title": "Pizza night",
     "amount": 41.2,
@@ -89,12 +96,5 @@
     "amount": 850,
     "category": "Bills",
     "date": "2026-09-01"
-  },
-  {
-    "id": "ad596f54-c5e6-4c73-85b3-a7d3615fe41a",
-    "title": "Movies",
-    "amount": 60,
-    "category": "Fun",
-    "date": "2026-10-29"
   }
 ]
